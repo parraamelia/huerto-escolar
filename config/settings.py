@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Seguridad
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
-    "clave-local-solo-para-desarrollo-no-usar-en-produccion"
+    "clave-local-solo-para-desarrollo"
 )
 
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
@@ -22,12 +22,16 @@ if render_host:
 extra_hosts = os.environ.get("ALLOWED_HOSTS", "")
 if extra_hosts:
     ALLOWED_HOSTS.extend(
-        host.strip() for host in extra_hosts.split(",") if host.strip()
+        host.strip()
+        for host in extra_hosts.split(",")
+        if host.strip()
     )
 
 CSRF_TRUSTED_ORIGINS = []
 if render_host:
-    CSRF_TRUSTED_ORIGINS.append(f"https://{render_host}")
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{render_host}"
+    )
 
 # Aplicaciones
 INSTALLED_APPS = [
@@ -127,21 +131,14 @@ STORAGES = {
     },
 }
 
-# Correo
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+# Configuración de seguridad HTTPS
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 # Autenticación
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "lista_cultivos"
 LOGOUT_REDIRECT_URL = "inicio"
-
-# Seguridad adicional en producción
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
