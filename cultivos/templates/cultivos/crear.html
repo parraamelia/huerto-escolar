@@ -1,0 +1,24 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Registrar cultivo{% endblock %}
+
+{% block content %}
+
+<section class="formulario">
+    <h1>Registrar un cultivo 🌱</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="boton">
+            Guardar cultivo
+        </button>
+    </form>
+
+    <a href="{% url 'lista_cultivos' %}">Volver a mis cultivos</a>
+</section>
+
+{% endblock %}

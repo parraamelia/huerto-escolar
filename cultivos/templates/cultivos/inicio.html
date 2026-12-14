@@ -1,0 +1,64 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Inicio | Huerto Escolar{% endblock %}
+
+{% block content %}
+
+<section class="portada">
+    <div class="portada-texto">
+        <span class="etiqueta">🌱 APRENDE · CULTIVA · CUIDA</span>
+
+        <h1>¡Bienvenido a tu Huerto Escolar!</h1>
+
+        <p>
+            Un espacio digital para registrar tus cultivos,
+            observar su crecimiento y aprender sobre el cuidado
+            de las plantas.
+        </p>
+
+        <div class="acciones">
+            {% if user.is_authenticated %}
+                <a href="{% url 'lista_cultivos' %}" class="boton">
+                    Ver mis cultivos
+                </a>
+                <a href="{% url 'crear_cultivo' %}" class="boton secundario">
+                    Registrar cultivo
+                </a>
+            {% else %}
+                <a href="{% url 'registro' %}" class="boton">
+                    Crear una cuenta
+                </a>
+                <a href="{% url 'login' %}" class="boton secundario">
+                    Iniciar sesión
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="informacion">
+    <h2>¿Qué puedes hacer?</h2>
+
+    <div class="tarjetas">
+        <article class="tarjeta">
+            <span>🌻</span>
+            <h3>Registrar cultivos</h3>
+            <p>Guarda el nombre, especie y fecha de siembra.</p>
+        </article>
+
+        <article class="tarjeta">
+            <span>🌿</span>
+            <h3>Consultar información</h3>
+            <p>Revisa los cultivos que has registrado.</p>
+        </article>
+
+        <article class="tarjeta">
+            <span>🌎</span>
+            <h3>Cuidar la naturaleza</h3>
+            <p>Aprende sobre la importancia de las plantas.</p>
+        </article>
+    </div>
+</section>
+
+{% endblock %}

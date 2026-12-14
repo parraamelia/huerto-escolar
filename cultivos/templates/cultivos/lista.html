@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Mis cultivos{% endblock %}
+
+{% block content %}
+
+<h1>Mis cultivos 🌱</h1>
+
+<a href="{% url 'crear_cultivo' %}" class="boton">
+    + Registrar nuevo cultivo
+</a>
+
+<div class="tarjetas">
+    {% for cultivo in cultivos %}
+        <article class="tarjeta">
+            <h2>{{ cultivo.nombre }}</h2>
+            <p><strong>Especie:</strong> {{ cultivo.especie }}</p>
+            <p><strong>Fecha de siembra:</strong> {{ cultivo.fecha_siembra }}</p>
+
+            <a href="{% url 'detalle_cultivo' cultivo.pk %}">
+                Ver detalles →
+            </a>
+        </article>
+    {% empty %}
+        <p>Aún no has registrado cultivos.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
